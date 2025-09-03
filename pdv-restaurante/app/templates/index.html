@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head><title>PDV Restaurante</title></head>
+<body>
+<h1>PDV Restaurante</h1>
+<a href="/relatorios">Relatórios</a> | <a href="/admin">Admin</a>
+<h2>Clientes</h2>
+<form action="/add_cliente" method="post">
+    Nome: <input name="nome">
+    <button type="submit">Adicionar</button>
+</form>
+<ul>
+{% for c in clientes %}
+<li>{{c.id}} - {{c.nome}}</li>
+{% endfor %}
+</ul>
+<h2>Mesas</h2>
+<form action="/add_mesa" method="post">
+    Número: <input name="numero">
+    Cliente ID: <input name="cliente_id">
+    <button type="submit">Adicionar</button>
+</form>
+<ul>
+{% for m in mesas %}
+<li>Mesa {{m.numero}} (Cliente: {{m.cliente.nome if m.cliente else 'Sem'}})</li>
+{% endfor %}
+</ul>
+<h2>Produtos</h2>
+<form action="/add_produto" method="post">
+    Nome: <input name="nome"> Preço: <input name="preco">
+    <button type="submit">Adicionar</button>
+</form>
+<ul>
+{% for p in produtos %}
+<li>{{p.nome}} - {{p.preco}}</li>
+{% endfor %}
+</ul>
+<h2>Pedidos</h2>
+<form action="/add_pedido" method="post">
+    Mesa ID: <input name="mesa_id">
+    Produto ID: <input name="produto_id">
+    Quantidade: <input name="quantidade">
+    <button type="submit">Adicionar</button>
+</form>
+</body>
+</html>
